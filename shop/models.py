@@ -1,9 +1,5 @@
 from django.db import models
 
-# eski Category va Product klasslari
-
-# ularning pastida Avtosalon va Transpor
-
 class Avtosalon(models.Model):
     name = models.CharField(max_length=100)
     address = models.CharField(max_length=200)
