@@ -1,24 +1,18 @@
 from django.urls import path
-
-
-
 from .views import (
-    AvtosalonListAPIView, AvtosalonCreateAPIView,
-    AvtosalonEditAPIView, AvtosalonDeleteAPIView,
-    TransportListAPIView, TransportCreateAPIView,
-    TransportEditAPIView, TransportDeleteAPIView,
+    AvtosalonListAPIView, AvtosalonCreateAPIView, AvtosalonEditAPIView, AvtosalonDeleteAPIView,
+    AvtosalonDetailAPIView, AvtosalonListCreateAPIView, AvtosalonMixedAPIView,
+    TransportListAPIView, TransportCreateAPIView, TransportEditAPIView, TransportDeleteAPIView,
+    TransportDetailAPIView, TransportListCreateAPIView, TransportMixedAPIView,
 )
 
 urlpatterns = [
-    # eski path'laringiz shu yerda qoladi
 
-    path('avtosalons/', AvtosalonListAPIView.as_view()),
-    path('avtosalons/create/', AvtosalonCreateAPIView.as_view()),
-    path('avtosalons/<int:pk>/edit/', AvtosalonEditAPIView.as_view()),
-    path('avtosalons/<int:pk>/delete/', AvtosalonDeleteAPIView.as_view()),
+    path('avtosalon/detail/<int:pk>/', AvtosalonDetailAPIView.as_view(), name='avtosalon-detail'),
+    path('avtosalon/list-create/', AvtosalonListCreateAPIView.as_view(), name='avtosalon-list-create'),
+    path('avtosalon/mixed/<int:pk>/', AvtosalonMixedAPIView.as_view(), name='avtosalon-mixed'),
 
-    path('transports/', TransportListAPIView.as_view()),
-    path('transports/create/', TransportCreateAPIView.as_view()),
-    path('transports/<int:pk>/edit/', TransportEditAPIView.as_view()),
-    path('transports/<int:pk>/delete/', TransportDeleteAPIView.as_view()),
+    path('transport/detail/<int:pk>/', TransportDetailAPIView.as_view(), name='transport-detail'),
+    path('transport/list-create/', TransportListCreateAPIView.as_view(), name='transport-list-create'),
+    path('transport/mixed/<int:pk>/', TransportMixedAPIView.as_view(), name='transport-mixed'),
 ]
